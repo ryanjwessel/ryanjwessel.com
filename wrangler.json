@@ -1,0 +1,9 @@
+{
+  "name": "ryanjwessel-website",
+  "compatibility_date": "2026-12-19",
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash"
+  }
+}
