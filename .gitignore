@@ -2,6 +2,7 @@ yarn-error.log
 node_modules/**/*
 .next/**/*
 .astro/**/*
+.wrangler/
 dist/**/*
 outputs/
 playwright-report/
