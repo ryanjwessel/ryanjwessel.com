@@ -75,7 +75,8 @@ jobs:
           version=$(jq -rs 'map(select(.type == "version-upload")) | last | .version_id' "$RUNNER_TEMP/wrangler.jsonl")
           url=$(jq -rs 'map(select(.type == "version-upload")) | last | .preview_url' "$RUNNER_TEMP/wrangler.jsonl")
           [[ "$version" =~ ^[0-9a-f-]{36}$ ]]
-          [[ "$url" =~ ^https://[a-z0-9-]+-ryanjwessel-website\.[a-z0-9-]+\.workers\.dev$ ]]
+          worker=$(jq -er '.name | select(test("^[a-z0-9-]+$"))' wrangler.json)
+          [[ "$url" =~ ^https://[a-z0-9-]+-${worker}\.[a-z0-9-]+\.workers\.dev$ ]]
           curl -fsS --retry 4 --max-time 20 "$url/deployment.txt" | cmp - dist/deployment.txt
           curl -fsS --max-time 20 "$url/" -o /dev/null
           curl -fsS --max-time 20 "$url/work" -o /dev/null
